@@ -1,0 +1,32 @@
+<h2>Listado de Libros</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Título</th>
+    <th>Autor</th>
+    <th>Género</th>
+    <th>Precio</th>
+    <th>Stock</th>
+    <th>Editar</th>
+    <th>Eliminar</th>
+  </tr>
+
+  {{#each libros}}
+    <tr>
+      <td>{{id}}</td>
+      <td>{{titulo}}</td>
+      <td>{{autor}}</td>
+      <td>{{genero}}</td>
+      <td>{{precio}}</td>
+      <td>{{stock}}</td>
+      <td><a href="/libros/editar/{{id}}">Editar</a></td>
+      <td><a href="/libros/eliminar/{{id}}">Eliminar</a></td>
+    </tr>
+  {{/each}}
+
+</table>
+
+<br />
+
+<a href="/">Volver al inicio</a>
