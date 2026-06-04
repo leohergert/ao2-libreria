@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("../db");
 
+// Listar libros
 router.get("/", (req, res) => {
   db.query("SELECT * FROM libros", (error, filas) => {
     if (error) {
@@ -14,6 +15,7 @@ router.get("/", (req, res) => {
     });
   });
 });
+
 router.get("/alta", (req, res) => {
   res.render("altaLibro");
 });
@@ -33,10 +35,11 @@ router.post("/alta", (req, res) => {
       return res.send("Error al guardar el libro");
     }
 
-    res.send("Libro agregado correctamente");
+    res.redirect("/libros");
   });
 });
-
+// Editar libro
+// Editar libro
 router.get("/editar/:id", (req, res) => {
   const id = req.params.id;
 
@@ -55,15 +58,18 @@ router.get("/editar/:id", (req, res) => {
     });
   });
 });
+
 router.post("/editar/:id", (req, res) => {
   const id = req.params.id;
 
+  const { titulo, autor, genero, precio, stock } = req.body;
+
   const libro = {
-    titulo: req.body.titulo,
-    autor: req.body.autor,
-    genero: req.body.genero,
-    precio: req.body.precio,
-    stock: req.body.stock,
+    titulo,
+    autor,
+    genero,
+    precio,
+    stock,
   };
 
   db.query(
@@ -72,11 +78,25 @@ router.post("/editar/:id", (req, res) => {
     (error, resultado) => {
       if (error) {
         console.log(error);
-        return res.send("Error al modificar libro");
+        return res.send("Error al modificar el libro");
       }
 
-      res.send("Libro modificado correctamente");
+      res.redirect("/libros");
     },
   );
 });
+// Eliminar libro
+router.get("/eliminar/:id", (req, res) => {
+  const id = req.params.id;
+
+  db.query("DELETE FROM libros WHERE id = ?", [id], (error, resultado) => {
+    if (error) {
+      console.log(error);
+      return res.send("Error al eliminar libro");
+    }
+
+    res.redirect("/libros");
+  });
+});
+
 module.exports = router;

@@ -21,7 +21,14 @@
       <td>{{precio}}</td>
       <td>{{stock}}</td>
       <td><a href="/libros/editar/{{id}}">Editar</a></td>
-      <td><a href="/libros/eliminar/{{id}}">Eliminar</a></td>
+      <td>
+        <a
+          href="/libros/eliminar/{{id}}"
+          onclick="return confirm('¿Está seguro de eliminar este libro?')"
+        >
+          Eliminar
+        </a>
+      </td>
     </tr>
   {{/each}}
 
