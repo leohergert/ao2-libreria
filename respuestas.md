@@ -47,8 +47,6 @@ Para administrar correctamente los libros de la librería, cada registro contien
 | precio | DECIMAL(10,2) | Precio de venta                   |
 | stock  | INT           | Cantidad disponible en inventario |
 
-Estos datos permiten identificar cada libro, clasificarlo y administrar tanto su precio como su disponibilidad dentro de la librería.
-
 ---
 
 # 2. Express y Middleware
@@ -189,7 +187,6 @@ app.post("/libros", (req, res) => {
 Este código presenta varios problemas:
 
 - Existe riesgo de SQL Injection porque la consulta se construye concatenando texto directamente.
-- No se valida si el campo `titulo` fue enviado o si está vacío.
 - No se controlan posibles errores de la base de datos.
 - Se envía una respuesta al usuario sin verificar que la inserción se haya realizado correctamente.
 
@@ -213,7 +210,7 @@ Utilizaría consultas parametrizadas, agregaría validaciones y controlaría los
 
 ### c) Proponer una versión mejorada o describir cómo la corregiría.
 
-Una posible corrección sería la siguiente:
+Una posible corrección:
 
 ```js
 app.post("/libros", (req, res) => {

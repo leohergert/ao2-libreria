@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("../db");
 
-// Listar libros
+// Esto es para mostrar el listado de libros
 router.get("/", (req, res) => {
   db.query("SELECT * FROM libros", (error, filas) => {
     if (error) {
@@ -16,10 +16,11 @@ router.get("/", (req, res) => {
   });
 });
 
+// Esto es para mostrar el formulario de alta de libro y para procesar el formulario de alta de libro
 router.get("/alta", (req, res) => {
   res.render("altaLibro");
 });
-
+// Esto es para procesar el formulario de alta de libro y guardar el libro en la base de datos.
 router.post("/alta", (req, res) => {
   const libro = {
     titulo: req.body.titulo,
@@ -38,8 +39,9 @@ router.post("/alta", (req, res) => {
     res.redirect("/libros");
   });
 });
-// Editar libro
-// Editar libro
+
+// Esto es para mostrar el formulario de edición de libro y para procesar el formulario de edición de libro y modificar el libro en la base de datos.
+
 router.get("/editar/:id", (req, res) => {
   const id = req.params.id;
 
@@ -85,7 +87,7 @@ router.post("/editar/:id", (req, res) => {
     },
   );
 });
-// Eliminar libro
+// Esto es para eliminar un libro de la base de datos.
 router.get("/eliminar/:id", (req, res) => {
   const id = req.params.id;
 
@@ -99,4 +101,5 @@ router.get("/eliminar/:id", (req, res) => {
   });
 });
 
+// Con esto se exporta el router para que pueda ser utilizado en el archivo app.js
 module.exports = router;
